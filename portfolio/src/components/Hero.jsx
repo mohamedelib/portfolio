@@ -6,14 +6,14 @@ export default function Hero() {
 			<hgroup>
 				<h1>
 					<span data-reveal="mask" data-reveal-load>
-						<span>Mohamed</span>
+						<PlayfulText text="Mohamed" />
 					</span>{' '}
 					<span
 						data-reveal="mask"
 						data-reveal-load
 						style={{ '--delay': '0.12s' }}
 					>
-						<span>El Ibrahymy</span>
+						<PlayfulText text="El Ibrahymy" />
 					</span>
 					{/* Decoratieve lijn door de naam heen */}
 					<svg viewBox="-30 -100 760 360" aria-hidden="true">
@@ -29,5 +29,26 @@ export default function Hero() {
 				</p>
 			</hgroup>
 		</section>
+	)
+}
+
+// Elke letter een eigen span, zodat je er met de muis mee kunt spelen (zie Hero.css).
+// Schermlezers lezen de gewone tekst, de losse letters zijn verborgen.
+function PlayfulText({ text }) {
+	return (
+		<span>
+			<span className="visually-hidden">{text}</span>
+			<span aria-hidden="true">
+				{[...text].map((letter, index) =>
+					letter === ' ' ? (
+						' '
+					) : (
+						<span key={index} className="letter">
+							{letter}
+						</span>
+					),
+				)}
+			</span>
+		</span>
 	)
 }

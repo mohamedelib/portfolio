@@ -42,6 +42,49 @@
 		}
 	}
 
+	/*
+		Spelen met de letters van de naam: de letter onder de muis springt op en
+		kantelt, de buren bewegen een beetje mee. Bij het wegbewegen veren ze
+		langzaam terug, zodat je met de muis een golf door de naam kunt trekken.
+	*/
+	.letter {
+		display: inline-block;
+		transition:
+			translate 0.9s var(--ease-out-expo),
+			rotate 0.9s var(--ease-out-expo),
+			color 0.6s linear;
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		/* Het masker van de reveal naar boven en opzij ruimer, anders worden opspringende letters afgeknipt */
+		[data-reveal='mask'] {
+			clip-path: inset(-0.5em -0.3em 0);
+		}
+
+		.letter {
+			--tilt: -8deg;
+
+			&:nth-child(even) {
+				--tilt: 6deg;
+			}
+
+			&:hover {
+				translate: 0 -0.18em;
+				rotate: var(--tilt);
+				color: var(--text);
+				transition-duration: 0.2s;
+			}
+
+			/* Buren van de letter onder de muis (:has() is Baseline 2023) */
+			&:hover + .letter,
+			&:has(+ .letter:hover) {
+				translate: 0 -0.07em;
+				rotate: calc(var(--tilt) / 2);
+				transition-duration: 0.3s;
+			}
+		}
+	}
+
 	p {
 		max-width: none;
 		margin-block: 1.5rem;
