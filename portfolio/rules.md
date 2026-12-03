@@ -52,3 +52,13 @@ Performant images. Als je een image heb, zorg ervoor dat er een picture element 
 
 Voor code probeer je zoveel mogelijk aan de FDND code conventies te houden
 https://docs.fdnd.nl/conventies.html
+
+Check ook de handmatige toegankelijkheid lighthouse vereisten:
+Interactive controls are keyboard focusable
+Interactive elements indicate their purpose and state
+The page has a logical tab order
+Visual order on the page follows DOM order
+User focus is not accidentally trapped in a region
+The user's focus is directed to new content added to the page
+HTML5 landmark elements are used to improve navigation
+Offscreen content is hidden from assistive technology

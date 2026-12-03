@@ -10,11 +10,20 @@
 		/>
 		<link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
 
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!-- Lettertypes direct ophalen, zonder te wachten tot de CSS ze noemt -->
 		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=Space+Mono&display=swap"
+			rel="preload"
+			href="/fonts/archivo-variable-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="/fonts/space-mono-regular-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
 		/>
 
 		<meta property="og:title" content="Mohamed El Ibrahymy" />

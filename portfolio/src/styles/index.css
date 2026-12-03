@@ -1,5 +1,22 @@
 @import './reveal.css';
 
+/* Zelf gehost (Latijnse tekens) i.p.v. Google Fonts: geen extra servers en geen render-blokkade */
+@font-face {
+	font-family: 'Archivo';
+	/* Variabel lettertype: één bestand voor alle gewichten */
+	font-weight: 400 800;
+	font-stretch: 100%;
+	font-display: swap;
+	src: url('/fonts/archivo-variable-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Space Mono';
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/space-mono-regular-latin.woff2') format('woff2');
+}
+
 :root {
 	/* Kleuren */
 	--background: hsl(0 13% 9%);
