@@ -33,7 +33,7 @@ export default function Header({ path }) {
 }
 
 // Progressive enhancement: sluit het mobiele menu na een klik op een link
-function closeMenu(event) {
+const closeMenu = (event) => {
 	const menu = event.currentTarget.closest('[popover]')
 
 	if (menu?.hidePopover && menu.matches(':popover-open')) {

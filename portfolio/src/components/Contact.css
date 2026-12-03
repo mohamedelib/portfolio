@@ -1,56 +1,347 @@
 .contact {
-	display: grid;
-	align-content: center;
-	gap: 1.5rem;
-	min-height: 70svh;
-	padding: 1.5rem var(--page-padding) 6rem;
+	text-align: center;
 
-	/* Laad-puntjes die één voor één verschijnen */
-	h1 span::after {
+	/* Titel vult het eerste scherm, gecentreerd */
+	h1 {
+		display: grid;
+		align-content: center;
+		min-height: calc(100svh - 12rem);
+		letter-spacing: -0.06em;
+		line-height: 0.84;
+
+		/* Grotere navigatie en padding vanaf tablet, de scroll-hint moet nog in beeld passen */
+		@media (min-width: 48em) {
+			min-height: calc(100svh - 17rem);
+		}
+
+		/*
+			Progressive enhancement: scroll-driven animations zijn nog niet widely available (o.a. Firefox mist ze).
+			Alleen desktop: de titel blijft plakken, krimpt en schuift naar boven, zodat hij de ruimte boven het formulier vult.
+			Zonder support scrolt de titel gewoon mee.
+		*/
+		@supports (animation-timeline: scroll()) {
+			@media (prefers-reduced-motion: no-preference) and (min-width: 64em) {
+				position: sticky;
+				top: 0;
+				animation: contact-title-up linear both;
+				animation-timeline: scroll();
+				animation-range: 0 60svh;
+			}
+		}
+	}
+
+	/* Scroll-hint naar het formulier */
+	> a {
 		display: inline-block;
-		content: '...';
-		/* Progressive enhancement: alt-tekst voor content (Baseline 2024), zodat de puntjes niet worden voorgelezen */
-		content: '...' / '';
-	}
+		margin-block: 1rem 2rem;
+		padding-block: 0.5rem;
 
-	p {
-		font-size: clamp(1.125rem, 2.5vw, 1.75rem);
-	}
-
-	/* Laadbalk */
-	&::after {
-		content: '';
-		height: 0.25rem;
-		background: linear-gradient(90deg, var(--accent), var(--accent)) no-repeat
-			var(--border);
-		background-size: 30% 100%;
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		h1 span::after {
-			animation: loading-dots 1.4s steps(4, jump-none) infinite;
+		span {
+			display: inline-block;
 		}
 
-		&::after {
-			animation: loading-bar 1.6s ease-in-out infinite alternate;
+		@media (prefers-reduced-motion: no-preference) {
+			span {
+				animation: scroll-hint 2s ease-in-out infinite;
+			}
+		}
+
+		/* Progressive enhancement: verdwijnt zodra je scrolt; visibility haalt hem ook uit de tabvolgorde */
+		@supports (animation-timeline: scroll()) {
+			@media (prefers-reduced-motion: no-preference) {
+				animation: contact-hint-out linear both;
+				animation-timeline: scroll();
+				animation-range: 0 20svh;
+			}
+		}
+	}
+
+	/* Info, formulier en bedankt-bericht */
+	> div {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 4rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+		background: var(--background);
+		text-align: start;
+
+		@media (min-width: 64em) {
+			display: grid;
+			/* Genoeg scrollruimte om de titel-animatie af te maken, ook als alleen het bedankt-bericht er staat */
+			min-height: 60svh;
+			grid-template-columns: min(29rem, 40%) minmax(0, 42rem);
+			column-gap: clamp(4rem, 10vw, 12rem);
+		}
+
+		> :is(div, section) {
+			display: flex;
+			flex-direction: column;
+			align-items: start;
+			gap: 2.5rem;
+
+			p {
+				max-width: none;
+				font-size: clamp(1.1875rem, 2vw, 1.375rem);
+				line-height: 1.4;
+			}
+		}
+
+		/* Kleine labels: e-mail, formuliervelden en soort project */
+		:is(dt, form > div label, legend) {
+			color: var(--text-muted);
+			font-family: var(--font-mono);
+			font-size: 0.6875rem;
+			letter-spacing: var(--tracking-mono);
+			text-transform: uppercase;
+		}
+
+		dt {
+			margin-bottom: 0.375rem;
+		}
+
+		dd a {
+			font-family: var(--font-base);
+			font-weight: 800;
+			font-size: clamp(1rem, 4.4vw, 1.5rem);
+			letter-spacing: 0;
+			overflow-wrap: anywhere;
+			text-transform: none;
+		}
+
+		ul {
+			display: flex;
+			gap: 1.5rem;
+			list-style: none;
+		}
+
+		form {
+			display: flex;
+			flex-direction: column;
+			gap: 2.25rem;
+
+			> div {
+				display: flex;
+				flex-direction: column;
+				gap: 0.5rem;
+
+				:is(input, textarea) {
+					width: 100%;
+					padding: 0.625rem 0;
+					border: none;
+					border-bottom: 1px solid var(--text);
+					background: none;
+					color: var(--text);
+					font-family: var(--font-base);
+					font-size: 1.25rem;
+
+					&:hover {
+						border-bottom-color: var(--text-soft);
+					}
+
+					&:focus {
+						outline: none;
+					}
+
+					&:focus-visible {
+						outline: 2px solid var(--accent);
+						outline-offset: 2px;
+					}
+
+					/* Pas rood nadat de bezoeker het veld heeft ingevuld of het formulier heeft verstuurd */
+					&:user-invalid {
+						border-color: var(--accent);
+						border-bottom-width: 2px;
+					}
+				}
+
+				textarea {
+					min-height: 7.5rem;
+					resize: vertical;
+				}
+
+				/* Foutmelding onder het veld */
+				span {
+					display: none;
+					color: var(--accent);
+					font-size: 0.875rem;
+				}
+
+				&:has(:user-invalid) {
+					label {
+						color: var(--accent);
+					}
+
+					span {
+						display: block;
+					}
+				}
+			}
+
+			fieldset {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				padding: 0;
+				border: none;
+
+				legend {
+					margin-bottom: 0.75rem;
+				}
+
+				label {
+					padding: 0.875rem;
+					border: 1px solid var(--border);
+
+					&:hover {
+						border-color: var(--text-muted);
+					}
+
+					&:has(:checked) {
+						background: var(--text);
+						color: var(--background);
+						border-color: var(--text);
+					}
+
+					/* Ook op de geselecteerde optie zichtbaar: daar valt de toetsenbordfocus altijd op */
+					&:has(:focus-visible) {
+						outline: 2px solid var(--accent);
+						outline-offset: 2px;
+					}
+				}
+
+				/* Radio's visueel verbergen, ze blijven bruikbaar voor toetsenbord en schermlezer */
+				input {
+					position: absolute;
+					width: 1px;
+					height: 1px;
+					clip-path: inset(50%);
+					white-space: nowrap;
+				}
+			}
+
+			/* Projectopties en verzendknop */
+			:is(fieldset label, button) {
+				font-family: var(--font-mono);
+				font-size: 0.75rem;
+				letter-spacing: var(--tracking-mono);
+				text-transform: uppercase;
+				cursor: pointer;
+			}
+
+			/* Foutmelding na mislukt versturen */
+			> p {
+				color: var(--accent);
+			}
+
+			button {
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+				align-self: start;
+				padding: 1.125rem 1.75rem;
+				border: none;
+				background: var(--accent-block);
+				color: var(--text);
+
+				/* Omgekeerde kleuren: lichte tekst op --accent haalt geen 4,5:1 contrast */
+				&:hover,
+				&:focus-visible {
+					background: var(--text);
+					color: var(--accent-block);
+				}
+
+				/* Laadstatus: draaiend rondje achter de tekst */
+				&:disabled {
+					background: var(--accent-block);
+					color: var(--text);
+					cursor: progress;
+
+					&::after {
+						content: '';
+						width: 0.875rem;
+						height: 0.875rem;
+						border: 2px solid;
+						border-right-color: transparent;
+						border-radius: 50%;
+					}
+				}
+
+				@media (prefers-reduced-motion: no-preference) {
+					&:disabled::after {
+						animation: spin 0.8s linear infinite;
+					}
+				}
+			}
+		}
+
+		/* Bedankt-bericht */
+		> section {
+			@media (min-width: 64em) {
+				grid-column: 2;
+				grid-row: 1;
+			}
+
+			/* Krijgt focus via JavaScript zodat schermlezers het bericht voorlezen, is zelf niet klikbaar */
+			&:focus {
+				outline: none;
+			}
+
+			h2 {
+				margin-bottom: 0;
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				animation: thank-you-in 0.8s var(--ease-out-expo);
+			}
+		}
+
+		/* De display-regels hierboven overschrijven anders het hidden-attribuut */
+		> [hidden] {
+			display: none;
+		}
+
+		/* Zonder JavaScript stuurt Web3Forms terug naar #thank-you */
+		> :target {
+			display: flex;
+		}
+
+		&:has(> section:target) form {
+			display: none;
 		}
 	}
 }
 
-@keyframes loading-dots {
-	from {
-		clip-path: inset(0 100% 0 0);
-	}
+@keyframes contact-title-up {
 	to {
-		clip-path: inset(0);
+		translate: 0 calc(15.5rem - 50svh);
+		scale: 0.45;
 	}
 }
 
-@keyframes loading-bar {
-	from {
-		background-position: 0 0;
+@keyframes scroll-hint {
+	50% {
+		translate: 0 0.4rem;
 	}
+}
+
+@keyframes contact-hint-out {
 	to {
-		background-position: 100% 0;
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+
+@keyframes spin {
+	to {
+		rotate: 1turn;
+	}
+}
+
+@keyframes thank-you-in {
+	from {
+		opacity: 0;
+		translate: 0 1.5rem;
 	}
 }

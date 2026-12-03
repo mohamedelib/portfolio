@@ -81,7 +81,7 @@ export default function Projects() {
 
 							{url && (
 								<a href={url} data-reveal="up" style={{ '--delay': '0.45s' }}>
-									Bekijk project
+									Bekijk {title}
 								</a>
 							)}
 						</li>
